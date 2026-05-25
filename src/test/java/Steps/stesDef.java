@@ -1,54 +1,45 @@
 package Steps;
-
+import Pages.LoginPage;
+import Pages.DashboardPage;
 import io.cucumber.java.After;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+
 import org.openqa.selenium.chrome.ChromeDriver;
 
-public class stesDef {
-
-    WebDriver driver;
+public class stesDef  extends  Base{
+    LoginPage loginPage;
+    DashboardPage dashboardPage;
 
     @Given("i am on the login page")
     public void i_am_on_the_login_page() {
-        driver=new ChromeDriver();
-        driver.get("https://ndosisimplifiedautomation.vercel.app/");
-        driver.manage().window().maximize();
-
-        driver.findElement(By.xpath("/html/body/div/div/nav/div[1]/div[3]/button")).click();
+        homePage.clickLoginBtn();
     }
     @And("I enter email (.*)$")
-    public void i_enter_emailemail(String email) {
-        driver.findElement(By.id("login-email")).sendKeys(email);
-
+    public void i_enter_emailemail(String email)  {
+    loginPage.enterEmail(email);
     }
     @And("I enter password (.*)$")
-    public void i_enter_password (String password) {
-        driver.findElement(By.id("login-password")).sendKeys(password);
+    public void i_enter_password(String password) throws InterruptedException {
+loginPage.enterPassword(password);
     }
     @When("I click login button")
-    public void i_click_login_button() {
-        driver.findElement(By.id("login-submit")).click();
+    public void i_click_login_button() throws InterruptedException {
+loginPage.clickLoginBtn();
 
     }
     @Then("i should be logged in successfully")
     public void i_should_be_logged_in_successfully() {
-        assert driver.findElement(By.xpath("//h2[contains(.,'Welcome back')]")).isDisplayed();    }
+        dashboardPage.verifyDashboardPageIsDisplayed();
+    }
     @After
     public void closeBrowser() {
-        driver.quit();
     }
-
     @And("I click mobile automation")
     public void iClickMobileAutomation() {
-        // Write code here that turns the phrase above into concrete actions
-        //throw new PendingException();
+
     }
 }
-
-
-
